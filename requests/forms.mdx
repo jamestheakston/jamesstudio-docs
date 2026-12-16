@@ -1,0 +1,76 @@
+---
+title: "Forms"
+description: "Submit a form on behalf of a user."
+---
+
+Use the forms function to send enquiries to James Studio from your own app or site.
+
+## Submit a form
+
+**Function:** `submit_form`
+
+`POST https://api.jamesstudio.uk/function/submit_form`
+
+Submits a form. James Studio receives the submission and replies to the email address provided.
+
+### Parameters
+
+<ParamField body="form" type="string" required>
+  The form to submit. One of `contact` or `quote`.
+</ParamField>
+
+<ParamField body="name" type="string" required>
+  The sender's name.
+</ParamField>
+
+<ParamField body="email" type="string" required>
+  The sender's email address.
+</ParamField>
+
+<ParamField body="message" type="string" required>
+  The message content.
+</ParamField>
+
+### Response
+
+<ResponseField name="success" type="boolean">
+  `true` if the form was submitted.
+</ResponseField>
+
+<ResponseField name="submission_id" type="string">
+  Unique ID of the submission.
+</ResponseField>
+
+```javascript Request
+const response = await fetch('https://api.jamesstudio.uk/function/submit_form', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_KEY_HERE',
+  },
+  body: JSON.stringify({
+    form: 'contact',
+    name: 'Tom Harris',
+    email: 'tom@example.com',
+    message: 'Hi, I would like a quote for a new website.',
+  }),
+});
+
+const result = await response.json();
+```
+
+```json Response
+{
+  "success": true,
+  "submission_id": "sub_5h2m9c"
+}
+```
+
+If a required field is missing or invalid, the response has `error_code` `400`:
+
+```json Error response
+{
+  "message": "The email field is required.",
+  "error_code": 400
+}
+```

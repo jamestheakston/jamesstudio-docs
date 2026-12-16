@@ -1,0 +1,74 @@
+---
+title: "AI"
+description: "Send a message to the James Studio AI and get a reply."
+---
+
+Use the AI function to chat with the James Studio AI assistant, which answers questions about James Studio's services and work.
+
+## Send a message
+
+**Function:** `ai_chat`
+
+`POST https://api.jamesstudio.uk/function/ai_chat`
+
+Sends a message and returns the AI's reply.
+
+### Parameters
+
+<ParamField body="message" type="string" required>
+  The message to send to the AI.
+</ParamField>
+
+<ParamField body="conversation_id" type="string">
+  The ID of an existing conversation. Leave it out to start a new conversation.
+</ParamField>
+
+### Response
+
+<ResponseField name="conversation_id" type="string">
+  The ID of the conversation. Send it with your next message to continue the conversation.
+</ResponseField>
+
+<ResponseField name="reply" type="string">
+  The AI's reply.
+</ResponseField>
+
+```javascript Request
+const response = await fetch('https://api.jamesstudio.uk/function/ai_chat', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_KEY_HERE',
+  },
+  body: JSON.stringify({
+    message: 'What services does James Studio offer?',
+  }),
+});
+
+const { conversation_id, reply } = await response.json();
+```
+
+```json Response
+{
+  "conversation_id": "conv_7k4p2w",
+  "reply": "James Studio offers web design and development services."
+}
+```
+
+## Continue a conversation
+
+To ask a follow-up question, send the `conversation_id` from the previous response.
+
+```javascript Request
+const response = await fetch('https://api.jamesstudio.uk/function/ai_chat', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_KEY_HERE',
+  },
+  body: JSON.stringify({
+    message: 'How long does a website usually take?',
+    conversation_id: 'conv_7k4p2w',
+  }),
+});
+```

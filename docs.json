@@ -27,25 +27,11 @@
           {
             "group": "Sending Requests",
             "pages": [
-              "types_of_request"
-            ]
-          }
-        ]
-      },
-      {
-        "language": "it",
-        "pages": [
-          {
-            "group": "Per iniziare",
-            "pages": [
-              "it/introduction",
-              "it/quickstart"
-            ]
-          },
-          {
-            "group": "Invio delle richieste",
-            "pages": [
-              "it/types_of_request"
+              "types_of_request",
+              "requests/reviews",
+              "requests/projects",
+              "requests/forms",
+              "requests/ai"
             ]
           }
         ]

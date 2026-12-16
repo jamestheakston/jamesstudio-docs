@@ -1,7 +1,77 @@
 ---
 title: "Types of Request"
+description: "An overview of the requests you can send to the James Studio API and how to structure them."
 ---
 
-<Warning>
-  Coming soon
-</Warning>
+Every request to the James Studio API calls a **function**. Each function has its own URL and accepts a JSON body.
+
+- **Base URL:** `https://api.jamesstudio.uk/function/`
+- **Method:** `POST`
+- **Headers:** `Content-Type: application/json` and `Authorization: Bearer YOUR_KEY_HERE`
+- **Body:** a JSON object with the parameters for that function, if any
+
+```javascript Request structure
+const response = await fetch('https://api.jamesstudio.uk/function/FUNCTION_NAME', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_KEY_HERE',
+  },
+  body: JSON.stringify({
+    // function parameters
+  }),
+});
+
+const data = await response.json();
+```
+
+## Functions
+
+| Function | Description |
+| --- | --- |
+| [`hello_world`](/quickstart) | Check that your API key is configured correctly. |
+| [`get_reviews`](/requests/reviews#list-reviews) | List reviews. |
+| [`get_review`](/requests/reviews#get-a-review) | Get a single review by ID. |
+| [`get_projects`](/requests/projects#list-projects) | List projects. |
+| [`get_project`](/requests/projects#get-a-project) | Get a single project by ID. |
+| [`submit_form`](/requests/forms#submit-a-form) | Submit a form. |
+| [`ai_chat`](/requests/ai#send-a-message) | Send a message to the James Studio AI. |
+
+## Errors
+
+If a request fails, the response includes a `message` explaining the problem and an `error_code`.
+
+```json Error response
+{
+  "message": "Your API key has been configured incorrectly. Please see https://docs.jamesstudio.uk/quickstart",
+  "error_code": 401
+}
+```
+
+| Error code | Meaning |
+| --- | --- |
+| `400` | The request body is missing a required parameter or a parameter is invalid. |
+| `401` | The API key is missing or invalid. |
+| `404` | The function or the requested resource does not exist. |
+| `429` | Too many requests. Wait before sending another request. |
+| `500` | Something went wrong on our side. Try again later. |
+
+## Explore the functions
+
+<Columns cols={2}>
+  <Card title="Reviews" icon="star" href="/requests/reviews">
+    List reviews or fetch a single review.
+  </Card>
+
+  <Card title="Projects" icon="folder" href="/requests/projects">
+    List projects or fetch a single project.
+  </Card>
+
+  <Card title="Forms" icon="send" href="/requests/forms">
+    Submit a form on behalf of a user.
+  </Card>
+
+  <Card title="AI" icon="sparkles" href="/requests/ai">
+    Send a message to the James Studio AI and get a reply.
+  </Card>
+</Columns>
