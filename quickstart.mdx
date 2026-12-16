@@ -1,9 +1,9 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "We're about to send your first request to the James Studio API."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+To start using the James Studio API, you'll need to run requests to access the part of the API you intend to. The guide below is for sending requests in Vanilla JS.
 
 A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
 
@@ -11,37 +11,54 @@ A quickstart should take someone from zero to using your product. They'll get a 
 
 Before you begin, you must have:
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+- James Studio API key
+- cake
 
 ## Get started
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Obtain your API key" stepNumber={1} titleSize="h3">
+    Visit [developer.jamesstudio.uk/create-account](developer.jamesstudio.uk/create-account) to create your free developer account.
 
-    ```bash inline
-    npm install your-package
+    On signup, an email confirmation will be sent to your registered email.
+
+    Once your email has been verified, navigate to: Dashboard > API Keys > Create API key. Store this key somewhere safe. You won't be able to view it again.
+  </Step>
+  <Step title="Create a request">
+    Send your first request with this code:
+
+    <Tip>
+      Make sure you replace YOUR_KEY_HERE with your API key obtained earlier.
+    </Tip>
+
+    ```javascript send_curl.js inline
+    await fetch('https://api.jamesstudio.uk/function/hello_world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer YOUR_KEY_HERE',
+      },
+    });
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Check Network Tab">
+    Right click on the page, click Inspect > Network. Then click on the request to [https://api.jamesstudio.uk/function/hello_world](https://api.jamesstudio.uk/function/hello_world). Click "Response". If your API key has been configured correctly, you should see a correct response back. If not, you will see an error and an explanation on how to fix it.
 
-    ```bash inline
-    your-cli init
+    ```json Example of correctly configured API key
+    {
+      "message": "Hello World! Your API key has been configured correctly."
+    }
     ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash inline
-    your-cli start
+    ```json Example of incorrectly configured API key
+    {
+      "message": "Your API key has been configured incorrectly. Please see https://docs.jamesstudio.uk/quickstart",
+      "error_code": 401
+    }
     ```
+
+    <Tip>
+      If a request is misconfigured, the API always includes an `error_code` field in the JSON response.
+    </Tip>
   </Step>
 </Steps>
-
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
