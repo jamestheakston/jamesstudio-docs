@@ -13,18 +13,41 @@
     "dark": "/images/b3cfd9f8-2941-4a4f-a0a7-c379ad86b6a8.svg"
   },
   "navigation": {
-    "pages": [
+    "languages": [
       {
-        "group": "Getting Started",
+        "language": "en",
         "pages": [
-          "introduction",
-          "quickstart"
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Sending Requests",
+            "pages": [
+              "types_of_request"
+            ]
+          }
         ]
       },
       {
-        "group": "Sending Requests",
+        "language": "it",
         "pages": [
-          "types_of_request"
+          {
+            "group": "Per iniziare",
+            "pages": [
+              "it/introduction",
+              "it/quickstart"
+            ]
+          },
+          {
+            "group": "Invio delle richieste",
+            "pages": [
+              "it/types_of_request"
+            ]
+          }
         ]
       }
     ]
