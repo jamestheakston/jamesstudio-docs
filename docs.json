@@ -38,8 +38,8 @@
     }
   },
   "logo": {
-    "light": "/images/Gemini_Generated_Image_dcd10vdcd10vdcd1.png",
-    "dark": "/images/Gemini_Generated_Image_dcd10vdcd10vdcd1.png",
+    "light": "/images/logo-light.svg",
+    "dark": "/images/logo-dark.svg",
     "href": "https://jamesstudio.uk"
   },
   "navbar": {
