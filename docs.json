@@ -13,23 +13,18 @@
     "dark": "/images/b3cfd9f8-2941-4a4f-a0a7-c379ad86b6a8.svg"
   },
   "navigation": {
-    "products": [
+    "pages": [
       {
-        "product": "James Studio API",
+        "group": "Getting Started",
         "pages": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "introduction",
-              "quickstart"
-            ]
-          },
-          {
-            "group": "Sending Requests",
-            "pages": [
-              "types_of_request"
-            ]
-          }
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Sending Requests",
+        "pages": [
+          "types_of_request"
         ]
       }
     ]
