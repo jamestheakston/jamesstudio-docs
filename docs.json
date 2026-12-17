@@ -13,27 +13,22 @@
     "dark": "/images/b3cfd9f8-2941-4a4f-a0a7-c379ad86b6a8.svg"
   },
   "navigation": {
-    "languages": [
+    "pages": [
       {
-        "language": "en",
+        "group": "Sending Requests",
         "pages": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "introduction",
-              "quickstart"
-            ]
-          },
-          {
-            "group": "Sending Requests",
-            "pages": [
-              "types_of_request",
-              "requests/reviews",
-              "requests/projects",
-              "requests/forms",
-              "requests/ai"
-            ]
-          }
+          "types_of_request",
+          "requests/reviews",
+          "requests/projects",
+          "requests/forms",
+          "requests/ai"
+        ]
+      },
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "quickstart"
         ]
       }
     ]
