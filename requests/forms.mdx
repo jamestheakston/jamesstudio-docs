@@ -87,6 +87,8 @@ If a required field is missing or invalid, the response has `error_code` `400`:
 ```json Error response
 {
   "message": "The email field is required.",
-  "error_code": 400
+  "error_code": 400,
+  "function": "submit_form",
+  "details": "Missing required parameter: email"
 }
 ```

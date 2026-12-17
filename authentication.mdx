@@ -9,7 +9,7 @@ Every request to the James Studio API must include an API key. Requests without 
 
 <Steps>
   <Step title="Create a developer account" titleSize="h3">
-    Visit [developer.jamesstudio.uk/create-account](https://developer.jamesstudio.uk/create-account) to create your free developer account, then verify your email address.
+    Visit [developer.jamesstudio.uk/signup](https://developer.jamesstudio.uk/signup) to create your free developer account, then verify your email address.
   </Step>
   <Step title="Create a key" titleSize="h3">
     Navigate to **Dashboard > API Keys > Create API key**.
@@ -56,7 +56,9 @@ If the key is missing or invalid, the API responds with `error_code` `401`:
 ```json Response
 {
   "message": "Your API key has been configured incorrectly. Please see https://docs.jamesstudio.uk/quickstart",
-  "error_code": 401
+  "error_code": 401,
+  "function": "hello_world",
+  "details": "Missing or invalid API key"
 }
 ```
 

@@ -50,22 +50,57 @@ const data = await response.json();
 
 ## Errors
 
-If a request fails, the response includes a `message` explaining the problem and an `error_code`.
+If a request fails, every error response uses the same structure:
 
 ```json Error response
 {
-  "message": "Your API key has been configured incorrectly. Please see https://docs.jamesstudio.uk/quickstart",
-  "error_code": 401
+  "message": "Error description",
+  "error_code": 400,
+  "function": "function_name",
+  "details": "Stack trace or additional error details"
 }
 ```
 
+<ResponseField name="message" type="string">
+  A description of what went wrong.
+</ResponseField>
+
+<ResponseField name="error_code" type="number">
+  The error code. One of `400`, `401`, `404`, `429` or `500`.
+</ResponseField>
+
+<ResponseField name="function" type="string">
+  The name of the function that returned the error, for example `ai_chat`.
+</ResponseField>
+
+<ResponseField name="details" type="string">
+  A stack trace or additional details about the error.
+</ResponseField>
+
+### Error codes
+
 | Error code | Meaning |
 | --- | --- |
-| `400` | The request body is missing a required parameter or a parameter is invalid. |
-| `401` | The API key is missing or invalid. |
-| `404` | The function or the requested resource does not exist. |
-| `429` | Too many requests. Wait before sending another request. |
-| `500` | Something went wrong on our side. Try again later. |
+| `400` | Missing or invalid request parameters. |
+| `401` | Missing or invalid API key. |
+| `404` | Resource not found. |
+| `429` | Rate limit exceeded. The response includes a `Retry-After` header. |
+| `500` | Internal server error. The response includes the function name and a stack trace. |
+
+### Rate limit errors
+
+When you receive a `429`, read the `Retry-After` header and wait before sending another request.
+
+### Example 500 error
+
+```json 500 error
+{
+  "message": "Internal server error in ai_chat: connection timeout",
+  "error_code": 500,
+  "function": "ai_chat",
+  "details": "Error: fetch failed at line 123..."
+}
+```
 
 ## Explore the functions
 

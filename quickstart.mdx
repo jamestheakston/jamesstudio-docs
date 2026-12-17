@@ -76,12 +76,14 @@ Before you begin, you must have:
     ```json Example of incorrectly configured API key
     {
       "message": "Your API key has been configured incorrectly. Please see https://docs.jamesstudio.uk/quickstart",
-      "error_code": 401
+      "error_code": 401,
+      "function": "hello_world",
+      "details": "Missing or invalid API key"
     }
     ```
 
     <Check>
-      If a request is misconfigured, the API always includes an `error_code` field in the JSON response.
+      If a request is misconfigured, the API always includes `error_code`, `message`, `function` and `details` fields in the JSON response. See [Errors](/types_of_request#errors).
     </Check>
   </Step>
 </Steps>

@@ -7,7 +7,7 @@ description: "Answers to common questions about the James Studio API."
 
 <AccordionGroup>
   <Accordion title="How do I get an API key?">
-    Create a free developer account at [developer.jamesstudio.uk/create-account](https://developer.jamesstudio.uk/create-account), verify your email, then go to **Dashboard > API Keys > Create API key**. See [Authentication](/authentication).
+    Create a free developer account at [developer.jamesstudio.uk/signup](https://developer.jamesstudio.uk/signup), verify your email, then go to **Dashboard > API Keys > Create API key**. See [Authentication](/authentication).
   </Accordion>
 
   <Accordion title="I lost my API key. Can I view it again?">
@@ -35,7 +35,7 @@ description: "Answers to common questions about the James Studio API."
   </Accordion>
 
   <Accordion title="How do I tell if a request failed?">
-    Failed requests always include an `error_code` field in the JSON response, along with a `message` explaining the problem.
+    Failed requests always include an `error_code` field in the JSON response, along with a `message` explaining the problem, the `function` that failed and `details` such as a stack trace. See [Errors](/types_of_request#errors) for every error code.
   </Accordion>
 </AccordionGroup>
 
