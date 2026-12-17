@@ -72,8 +72,12 @@ Returns a single project.
 ### Parameters
 
 <ParamField body="id" type="string" required>
-  The ID of the project.
+  The ID of the project. Pass `random.randomchoice` to get a random project.
 </ParamField>
+
+```json Random project
+{ "id": "random.randomchoice" }
+```
 
 ```javascript Request
 const response = await fetch('https://api.jamesstudio.uk/function/get_project', {

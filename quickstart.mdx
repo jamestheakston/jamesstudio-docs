@@ -15,14 +15,10 @@ Before you begin, you must have:
 ## Get started
 
 <Steps>
-  <Step title="Obtain your API key" stepNumber={1} titleSize="h3">
-    Visit [developer.jamesstudio.uk/create-account](developer.jamesstudio.uk/create-account) to create your free developer account.
-
-    On signup, an email confirmation will be sent to your registered email.
-
-    Once your email has been verified, navigate to: Dashboard > API Keys > Create API key. Store this key somewhere safe. You won't be able to view it again.
+  <Step title="Get your API key" stepNumber={1} titleSize="h3">
+    Follow the steps in [Authentication](/authentication) to create your developer account and get your API key.
   </Step>
-  <Step title="Create a request">
+  <Step title="Create a request" titleSize="h3">
     Send your first request with this code:
 
     <Check>
@@ -39,8 +35,25 @@ Before you begin, you must have:
     });
     ```
   </Step>
-  <Step title="Check Network Tab">
-    Right click on the page, click Inspect > Network. Then click on the request to [https://api.jamesstudio.uk/function/hello_world](https://api.jamesstudio.uk/function/hello_world). Click "Response". If your API key has been configured correctly, you should see a correct response back. If not, you will see an error and an explanation on how to fix it.
+  <Step title="Check the response" titleSize="h3">
+    To see the response, the code needs to run somewhere. Choose one of these options:
+
+    - **Host it on a web page:** add the code to a page (for example, a `<script>` in an HTML file served by a local dev server or your website) and open it in your browser. Right click on the page, click Inspect > Network. Then click on the request to [https://api.jamesstudio.uk/function/hello_world](https://api.jamesstudio.uk/function/hello_world) and click "Response".
+    - **Check the console:** paste the code into your browser's console (right click, Inspect > Console) and log the response:
+
+    ```javascript Log the response
+    const response = await fetch('https://api.jamesstudio.uk/function/hello_world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer YOUR_KEY_HERE',
+      },
+    });
+    
+    console.log(await response.json());
+    ```
+
+    If your API key has been configured correctly, you should see a correct response back. If not, you will see an error and an explanation on how to fix it.
 
     ```json Example of correctly configured API key
     {

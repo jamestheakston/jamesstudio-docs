@@ -1,0 +1,64 @@
+---
+title: "FAQ"
+description: "Answers to common questions about the James Studio API."
+---
+
+## Getting started
+
+<AccordionGroup>
+  <Accordion title="How do I get an API key?">
+    Create a free developer account at [developer.jamesstudio.uk/create-account](https://developer.jamesstudio.uk/create-account), verify your email, then go to **Dashboard > API Keys > Create API key**. See [Authentication](/authentication).
+  </Accordion>
+
+  <Accordion title="I lost my API key. Can I view it again?">
+    No. API keys are only shown once, when you create them. Create a new key from **Dashboard > API Keys**.
+  </Accordion>
+
+  <Accordion title="How do I check that my API key works?">
+    Call the `hello_world` function. If your key is configured correctly, the response says so. See the [Quickstart](/quickstart).
+  </Accordion>
+
+  <Accordion title="Why am I getting error 401?">
+    Your API key is missing or invalid. Make sure every request includes the header `Authorization: Bearer YOUR_KEY_HERE`.
+  </Accordion>
+</AccordionGroup>
+
+## Requests
+
+<AccordionGroup>
+  <Accordion title="What functions can I call?">
+    See [Types of Request](/types_of_request) for the full list of functions.
+  </Accordion>
+
+  <Accordion title="How do I get a random review or project?">
+    Pass `random.randomchoice` as the `id` when calling `get_review` or `get_project`.
+  </Accordion>
+
+  <Accordion title="How do I tell if a request failed?">
+    Failed requests always include an `error_code` field in the JSON response, along with a `message` explaining the problem.
+  </Accordion>
+</AccordionGroup>
+
+## AI
+
+<AccordionGroup>
+  <Accordion title="How do I resume an AI conversation?">
+    Send the `conversation_id` and `_secret.code` from a previous response with your next message. Without the correct secret code, the conversation can't be resumed. See [Resume a conversation](/requests/ai#resume-a-conversation).
+  </Accordion>
+
+  <Accordion title="What are the tags like [ALERT: ...] in AI replies?">
+    They are custom UI tags. Your frontend parses them and renders notice boxes, quizzes, email drafts and forms. See [Custom UI](/requests/ai#custom-ui).
+  </Accordion>
+
+  <Accordion title="What happens when the AI can't help?">
+    The AI returns `[FORM:escalate]`, which your frontend should use to open your support form.
+  </Accordion>
+</AccordionGroup>
+
+## Support
+
+<AccordionGroup>
+  <Accordion title="How do I contact James Studio?">
+    Email [hello@jamesstudio.uk](mailto:hello@jamesstudio.uk).
+  </Accordion>
+</AccordionGroup>

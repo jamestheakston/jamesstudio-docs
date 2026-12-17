@@ -18,7 +18,8 @@
         "group": "Getting Started",
         "pages": [
           "introduction",
-          "quickstart"
+          "quickstart",
+          "authentication"
         ]
       },
       {
@@ -29,6 +30,12 @@
           "requests/projects",
           "requests/forms",
           "requests/ai"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "faq"
         ]
       }
     ]

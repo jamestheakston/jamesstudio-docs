@@ -72,8 +72,12 @@ Returns a single review.
 ### Parameters
 
 <ParamField body="id" type="string" required>
-  The ID of the review.
+  The ID of the review. Pass `random.randomchoice` to get a random review.
 </ParamField>
+
+```json Random review
+{ "id": "random.randomchoice" }
+```
 
 ```javascript Request
 const response = await fetch('https://api.jamesstudio.uk/function/get_review', {
