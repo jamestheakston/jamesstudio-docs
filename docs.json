@@ -13,33 +13,22 @@
     "dark": "/images/b3cfd9f8-2941-4a4f-a0a7-c379ad86b6a8.svg"
   },
   "navigation": {
-    "tabs": [
+    "pages": [
       {
-        "tab": "API Docs",
+        "group": "Getting Started",
         "pages": [
-          {
-            "group": "Sending Requests",
-            "pages": [
-              "types_of_request",
-              "requests/reviews",
-              "requests/projects",
-              "requests/forms",
-              "requests/ai"
-            ]
-          },
-          {
-            "group": "Getting Started",
-            "pages": [
-              "introduction",
-              "quickstart"
-            ]
-          }
+          "introduction",
+          "quickstart"
         ]
       },
       {
-        "tab": "Support",
+        "group": "Sending Requests",
         "pages": [
-          "support"
+          "types_of_request",
+          "requests/reviews",
+          "requests/projects",
+          "requests/forms",
+          "requests/ai"
         ]
       }
     ]
