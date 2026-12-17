@@ -13,4 +13,41 @@ The James Studio API allows a developer to programmatically interact with our we
   Discover the different requests you can send and how to structure them.
 </Card>
 
- 
+## What you can build
+
+<Columns cols={2}>
+  <Card title="Reviews" icon="star" href="/requests/reviews">
+    Show James Studio client reviews on your own site, or pick a random one to feature.
+  </Card>
+
+  <Card title="Projects" icon="folder" href="/requests/projects">
+    Display a portfolio of James Studio projects.
+  </Card>
+
+  <Card title="Forms" icon="send" href="/requests/forms">
+    Send contact and quote requests straight to James Studio.
+  </Card>
+
+  <Card title="AI" icon="sparkles" href="/requests/ai">
+    Add the James Studio AI to your app, with custom UI like alerts, quizzes and forms.
+  </Card>
+</Columns>
+
+## How the API works
+
+Every request follows the same pattern:
+
+- **One endpoint per function:** send requests to `https://developer.jamesstudio.uk/function/FUNCTION_NAME`.
+- **Always `POST`:** parameters go in a JSON body.
+- **Bearer authentication:** include your API key in the `Authorization` header. See [Authentication](/authentication).
+- **Consistent errors:** failed requests return `message`, `error_code`, `function` and `details`. See [Errors](/types_of_request#errors).
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/hello_world \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE"
+```
+
+## Get help
+
+Check the [FAQ](/faq) for answers to common questions. If you're still stuck, email [hello@jamesstudio.uk](mailto:hello@jamesstudio.uk).
