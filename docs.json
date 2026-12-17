@@ -97,5 +97,12 @@
   },
   "search": {
     "prompt": "Search or ask..."
+  },
+  "errors": {
+    "404": {
+      "redirect": false,
+      "title": "This page doesn't exist",
+      "description": "The page you're looking for may have moved or been removed. Try the [Quickstart](/quickstart), browse [Types of Request](/types_of_request), or email [hello@jamesstudio.uk](mailto:hello@jamesstudio.uk) for help."
+    }
   }
 }
