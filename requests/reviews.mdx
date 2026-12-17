@@ -33,7 +33,16 @@ Returns reviews, newest first.
   The total number of reviews available.
 </ResponseField>
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/get_reviews \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "limit": 10, "offset": 0 }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/get_reviews', {
   method: 'POST',
   headers: {
@@ -45,6 +54,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/get_revi
 
 const { reviews, total } = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {
@@ -79,7 +90,16 @@ Returns a single review.
 { "id": "random.randomchoice" }
 ```
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/get_review \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "id": "rev_8f2k1a" }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/get_review', {
   method: 'POST',
   headers: {
@@ -91,6 +111,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/get_revi
 
 const review = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {

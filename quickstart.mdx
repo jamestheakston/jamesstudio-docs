@@ -25,7 +25,15 @@ Before you begin, you must have:
       Make sure you replace YOUR_KEY_HERE with your API key obtained earlier.
     </Check>
 
-    ```javascript send_curl.js inline
+    <CodeGroup>
+
+    ```bash cURL
+    curl -X POST https://developer.jamesstudio.uk/function/hello_world \
+      -H "Content-Type: application/json" \
+      -H "Authorization: Bearer YOUR_KEY_HERE"
+    ```
+
+    ```javascript fetch
     await fetch('https://developer.jamesstudio.uk/function/hello_world', {
       method: 'POST',
       headers: {
@@ -34,6 +42,10 @@ Before you begin, you must have:
       },
     });
     ```
+
+    </CodeGroup>
+
+    If you use cURL, the response prints straight to your terminal, so you can skip the next step.
   </Step>
   <Step title="Check the response" titleSize="h3">
     To see the response, the code needs to run somewhere. Choose one of these options:

@@ -41,7 +41,21 @@ Submits a form. James Studio receives the submission and replies to the email ad
   Unique ID of the submission.
 </ResponseField>
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/submit_form \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{
+    "form": "contact",
+    "name": "Tom Harris",
+    "email": "tom@example.com",
+    "message": "Hi, I would like a quote for a new website."
+  }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/submit_form', {
   method: 'POST',
   headers: {
@@ -58,6 +72,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/submit_f
 
 const result = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {

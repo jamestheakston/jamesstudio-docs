@@ -10,7 +10,16 @@ Every request to the James Studio API calls a **function**. Each function has it
 - **Headers:** `Content-Type: application/json` and `Authorization: Bearer YOUR_KEY_HERE`
 - **Body:** a JSON object with the parameters for that function, if any
 
-```javascript Request structure
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/FUNCTION_NAME \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "parameter": "value" }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/FUNCTION_NAME', {
   method: 'POST',
   headers: {
@@ -24,6 +33,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/FUNCTION
 
 const data = await response.json();
 ```
+
+</CodeGroup>
 
 ## Functions
 

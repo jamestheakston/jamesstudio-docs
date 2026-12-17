@@ -27,7 +27,15 @@ Pass your key in the `Authorization` header as a Bearer token:
 Authorization: Bearer YOUR_KEY_HERE
 ```
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/hello_world \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE"
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/hello_world', {
   method: 'POST',
   headers: {
@@ -36,6 +44,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/hello_wo
   },
 });
 ```
+
+</CodeGroup>
 
 To check that your key works, call `hello_world` as shown in the [Quickstart](/quickstart).
 

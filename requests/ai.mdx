@@ -43,7 +43,16 @@ Sends a message and returns the AI's reply.
   The AI's reply. May contain [custom UI](#custom-ui) tags.
 </ResponseField>
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/ai_chat \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "message": "What services does James Studio offer?" }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/ai_chat', {
   method: 'POST',
   headers: {
@@ -57,6 +66,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/ai_chat'
 
 const { conversation_id, _secret, reply } = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {
@@ -76,7 +87,20 @@ To resume a conversation, send the `conversation_id` and the `_secret.code` from
   Anyone with the secret code can resume the conversation. Keep it private and never expose it publicly.
 </Warning>
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/ai_chat \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{
+    "message": "How long does a website usually take?",
+    "conversation_id": "conv_7k4p2w",
+    "_secret": { "code": "x9Fq2LmT8vRb" }
+  }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/ai_chat', {
   method: 'POST',
   headers: {
@@ -90,6 +114,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/ai_chat'
   }),
 });
 ```
+
+</CodeGroup>
 
 ## Custom UI
 
@@ -172,7 +198,20 @@ When the user submits the form, send the answers back to the AI as a new message
 FORM RESULT: a=val; b=val
 ```
 
-```javascript Sending form results
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/ai_chat \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{
+    "message": "FORM RESULT: a=yes; b=Harbour Coffee Co.; c=5",
+    "conversation_id": "conv_7k4p2w",
+    "_secret": { "code": "x9Fq2LmT8vRb" }
+  }'
+```
+
+```javascript fetch
 await fetch('https://developer.jamesstudio.uk/function/ai_chat', {
   method: 'POST',
   headers: {
@@ -186,3 +225,5 @@ await fetch('https://developer.jamesstudio.uk/function/ai_chat', {
   }),
 });
 ```
+
+</CodeGroup>

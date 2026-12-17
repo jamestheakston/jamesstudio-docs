@@ -33,7 +33,16 @@ Returns projects, most recently completed first.
   The total number of projects available.
 </ResponseField>
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/get_projects \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "limit": 10, "offset": 0 }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/get_projects', {
   method: 'POST',
   headers: {
@@ -45,6 +54,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/get_proj
 
 const { projects, total } = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {
@@ -79,7 +90,16 @@ Returns a single project.
 { "id": "random.randomchoice" }
 ```
 
-```javascript Request
+<CodeGroup>
+
+```bash cURL
+curl -X POST https://developer.jamesstudio.uk/function/get_project \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -d '{ "id": "proj_3d9x7q" }'
+```
+
+```javascript fetch
 const response = await fetch('https://developer.jamesstudio.uk/function/get_project', {
   method: 'POST',
   headers: {
@@ -91,6 +111,8 @@ const response = await fetch('https://developer.jamesstudio.uk/function/get_proj
 
 const project = await response.json();
 ```
+
+</CodeGroup>
 
 ```json Response
 {
