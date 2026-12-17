@@ -5,13 +5,13 @@ description: "An overview of the requests you can send to the James Studio API a
 
 Every request to the James Studio API calls a **function**. Each function has its own URL and accepts a JSON body.
 
-- **Base URL:** `https://api.jamesstudio.uk/function/`
+- **Base URL:** `https://developer.jamesstudio.uk/function/`
 - **Method:** `POST`
 - **Headers:** `Content-Type: application/json` and `Authorization: Bearer YOUR_KEY_HERE`
 - **Body:** a JSON object with the parameters for that function, if any
 
 ```javascript Request structure
-const response = await fetch('https://api.jamesstudio.uk/function/FUNCTION_NAME', {
+const response = await fetch('https://developer.jamesstudio.uk/function/FUNCTION_NAME', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
