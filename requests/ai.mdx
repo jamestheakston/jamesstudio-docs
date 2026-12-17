@@ -157,10 +157,13 @@ A dynamic mini-form with up to 5 questions, separated by `;`. Each question has:
 
 - **id:** a short identifier, such as `a` or `b`.
 - **question:** the text to show the user.
-- **type:** one of `bool`, `open` or `no`.
+- **type:** the kind of answer the question expects:
+  - `bool`: a yes or no answer.
+  - `open`: a free-text answer.
+  - `no`: a number.
 
 ```text Example
-[FORM:[custom: Q: a, Do you already have a domain?, bool; b, What is your business called?, open]]
+[FORM:[custom: Q: a, Do you already have a domain?, bool; b, What is your business called?, open; c, How many pages do you need?, no]]
 ```
 
 When the user submits the form, send the answers back to the AI as a new message in this format, so it can carry on using them:
@@ -177,7 +180,7 @@ await fetch('https://api.jamesstudio.uk/function/ai_chat', {
     'Authorization': 'Bearer YOUR_KEY_HERE',
   },
   body: JSON.stringify({
-    message: 'FORM RESULT: a=yes; b=Harbour Coffee Co.',
+    message: 'FORM RESULT: a=yes; b=Harbour Coffee Co.; c=5',
     conversation_id: 'conv_7k4p2w',
     _secret: { code: 'x9Fq2LmT8vRb' },
   }),
