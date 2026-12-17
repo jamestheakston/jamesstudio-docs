@@ -13,29 +13,41 @@
     "dark": "/images/b3cfd9f8-2941-4a4f-a0a7-c379ad86b6a8.svg"
   },
   "navigation": {
-    "pages": [
+    "versions": [
       {
-        "group": "Getting Started",
+        "version": "1.0",
+        "default": true,
         "pages": [
-          "introduction",
-          "quickstart",
-          "authentication"
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Sending Requests",
+            "pages": [
+              "types_of_request",
+              "requests/reviews",
+              "requests/projects",
+              "requests/forms",
+              "requests/ai"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "faq"
+            ]
+          }
         ]
       },
       {
-        "group": "Sending Requests",
+        "version": "Older Versions",
         "pages": [
-          "types_of_request",
-          "requests/reviews",
-          "requests/projects",
-          "requests/forms",
-          "requests/ai"
-        ]
-      },
-      {
-        "group": "Help",
-        "pages": [
-          "faq"
+          "accessing-older-versions"
         ]
       }
     ]

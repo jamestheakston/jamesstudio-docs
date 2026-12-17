@@ -1,0 +1,28 @@
+---
+title: "Accessing Older Versions"
+description: "A guide on how to access earlier versions of the James Studio API"
+icon:
+  name: "dove"
+  style: "regular"
+  library: "fontawesome"
+---
+
+<Card title="Accessing earlier versions could put your API key and your users' accounts at risk." type="warning">
+  Deprecated versions no longer receive security updates and may expose sensitive tokens or authentication flows. Always use the current stable release in production environments.
+</Card>
+
+<Steps>
+  <Step title="Access older versions" titleSize="h3">
+    Create an account at [https://developer.jamesstudio.uk](https://developer.jamesstudio.uk). Navigate to the Dashboard and click Older Versions (under advanced) > Continue.
+  </Step>
+  <Step title="View older versions" titleSize="h3">
+    The page fetches commits (changes) from <Tooltip tip="GitHub is a cloud-based developer platform—owned by Microsoft—where people store, track changes to, and collaborate on code." headline="Did you know?" cta="Learn more" href="https://github.com/about">GitHub</Tooltip>. In particular, the <Tooltip tip="A repository is the most basic element of GitHub. It's a place where you can store your code, your files, and each file's revision history. Repositories can have multiple collaborators and can be either public or private." headline="Did you know?" cta="Learn more" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">repository</Tooltip> at [https://github.com/jamestheakston/jamesstudio-developer](https://github.com/jamestheakston/jamesstudio-developer). The site will groups commits by date (day month year) and shows last 20 commits with:
+
+    - Commit message
+    - Short hash
+    - Time
+    - View on GitHub link
+
+    For more information about the change, click <kbd>View</kbd>.
+  </Step>
+</Steps>
