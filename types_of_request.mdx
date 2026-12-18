@@ -92,7 +92,7 @@ If a request fails, every error response uses the same structure:
 
 ### Usage limit errors
 
-Each user can make 15,000 requests per calendar month. Once you reach the limit, every request returns a `429` until usage resets on the 1st of the next month:
+Each user can make 10,000 requests per calendar month, plus 5,000 overflow requests unless **Auto-block at 10,000** is turned on. Once you reach the limit, every request returns a `429` until usage resets on the 1st of the next month:
 
 ```json 429 error
 {
