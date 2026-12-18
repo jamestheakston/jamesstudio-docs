@@ -7,7 +7,7 @@ Every request to the James Studio API calls a **function**. Each function has it
 
 - **Base URL:** `https://developer.jamesstudio.uk/function/`
 - **Method:** `POST`
-- **Headers:** `Content-Type: application/json` and `Authorization: Bearer YOUR_KEY_HERE`
+- **Headers:** `Content-Type: application/json` and `Authorization: Bearer js_YOUR_KEY`
 - **Body:** a JSON object with the parameters for that function, if any
 
 <CodeGroup>
@@ -15,7 +15,7 @@ Every request to the James Studio API calls a **function**. Each function has it
 ```bash cURL
 curl -X POST https://developer.jamesstudio.uk/function/FUNCTION_NAME \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -H "Authorization: Bearer js_YOUR_KEY" \
   -d '{ "parameter": "value" }'
 ```
 
@@ -24,7 +24,7 @@ const response = await fetch('https://developer.jamesstudio.uk/function/FUNCTION
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_KEY_HERE',
+    'Authorization': 'Bearer js_YOUR_KEY',
   },
   body: JSON.stringify({
     // function parameters
@@ -38,15 +38,17 @@ const data = await response.json();
 
 ## Functions
 
-| Function | Description |
-| --- | --- |
-| [`hello_world`](/quickstart) | Check that your API key is configured correctly. |
-| [`get_reviews`](/requests/reviews#list-reviews) | List reviews. |
-| [`get_review`](/requests/reviews#get-a-review) | Get a single review by ID. |
-| [`get_projects`](/requests/projects#list-projects) | List projects. |
-| [`get_project`](/requests/projects#get-a-project) | Get a single project by ID. |
-| [`submit_form`](/requests/forms#submit-a-form) | Submit a form. |
-| [`ai_chat`](/requests/ai#send-a-message) | Send a message to the James Studio AI. |
+All endpoints use `POST` and require Bearer token authentication with a valid API key. Every call counts towards your [monthly usage limit](/usage_limits).
+
+| Endpoint | Description | Body |
+| --- | --- | --- |
+| [`/function/hello_world`](/quickstart) | Test your API key configuration. | None |
+| [`/function/get_reviews`](/requests/reviews#list-reviews) | List all reviews from jamesstudio.uk. | None required |
+| [`/function/get_review`](/requests/reviews#get-a-review) | Get a single review by ID. | `id` (required) |
+| [`/function/get_projects`](/requests/projects#list-projects) | List all projects from jamesstudio.uk. | None required |
+| [`/function/get_project`](/requests/projects#get-a-project) | Get a single project by ID. | `id` (required) |
+| [`/function/submit_form`](/requests/forms#submit-a-form) | Submit a form. | `form_id`, `data` (required) |
+| [`/function/ai_chat`](/requests/ai#send-a-message) | Send a message to the James Studio AI. | `message` (required), `conversation_id` and `_secret` (optional) |
 
 ## Errors
 
@@ -66,7 +68,7 @@ If a request fails, every error response uses the same structure:
 </ResponseField>
 
 <ResponseField name="error_code" type="number">
-  The error code. One of `400`, `401`, `404`, `429` or `500`.
+  The error code. One of `400`, `401`, `403`, `404`, `429` or `500`.
 </ResponseField>
 
 <ResponseField name="function" type="string">
@@ -83,13 +85,25 @@ If a request fails, every error response uses the same structure:
 | --- | --- |
 | `400` | Missing or invalid request parameters. |
 | `401` | Missing or invalid API key. |
+| `403` | Origin restriction violation. The key is restricted and the request came from an origin that isn't allowed. See [Key restrictions](/authentication#key-restrictions). |
 | `404` | Resource not found. |
-| `429` | Rate limit exceeded. The response includes a `Retry-After` header. |
+| `429` | Monthly usage limit exceeded. |
 | `500` | Internal server error. The response includes the function name and a stack trace. |
 
-### Rate limit errors
+### Usage limit errors
 
-When you receive a `429`, read the `Retry-After` header and wait before sending another request.
+Each user can make 15,000 requests per calendar month. Once you reach the limit, every request returns a `429` until usage resets on the 1st of the next month:
+
+```json 429 error
+{
+  "message": "Monthly usage limit exceeded. You have reached the 15,000 request limit for this month.",
+  "error_code": 429,
+  "function": "get_reviews",
+  "details": "Monthly usage limit exceeded"
+}
+```
+
+See [Usage limits](/usage_limits) for details.
 
 ### Example 500 error
 

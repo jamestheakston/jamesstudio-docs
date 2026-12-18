@@ -1,0 +1,35 @@
+---
+title: "Usage limits"
+description: "Monthly request limits for the James Studio API."
+---
+
+Each user can make **15,000 requests per calendar month**. The limit applies to every authenticated API call, whichever endpoint you use.
+
+## How the limit works
+
+- **Per user:** usage is tracked for each API key, and the usage of all your keys adds up towards your 15,000 request limit.
+- **Every endpoint counts:** the limit is enforced on the server across all API endpoints.
+- **Monthly reset:** usage resets on the 1st of each month.
+
+## When you reach the limit
+
+Once you've made 15,000 requests in a month, every API request returns `error_code` `429` until your usage resets on the 1st of the next month:
+
+```json 429 response
+{
+  "message": "Monthly usage limit exceeded. You have reached the 15,000 request limit for this month.",
+  "error_code": 429,
+  "function": "get_reviews",
+  "details": "Monthly usage limit exceeded"
+}
+```
+
+<Check>
+  Creating extra API keys doesn't raise your limit, because usage from all your keys counts towards the same monthly total.
+</Check>
+
+## Stay within the limit
+
+- Cache responses that rarely change, such as reviews and projects, instead of requesting them on every page load.
+- Use restricted keys on public sites so other people can't use up your requests. See [Key restrictions](/authentication#key-restrictions).
+- Deactivate keys you're not using.

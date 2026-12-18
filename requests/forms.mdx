@@ -15,20 +15,12 @@ Submits a form. James Studio receives the submission and replies to the email ad
 
 ### Parameters
 
-<ParamField body="form" type="string" required>
-  The form to submit. One of `contact` or `quote`.
+<ParamField body="form_id" type="string" required>
+  The ID of the form to submit, for example `contact`.
 </ParamField>
 
-<ParamField body="name" type="string" required>
-  The sender's name.
-</ParamField>
-
-<ParamField body="email" type="string" required>
-  The sender's email address.
-</ParamField>
-
-<ParamField body="message" type="string" required>
-  The message content.
+<ParamField body="data" type="object" required>
+  The form fields and their values, as key and value pairs.
 </ParamField>
 
 ### Response
@@ -46,12 +38,14 @@ Submits a form. James Studio receives the submission and replies to the email ad
 ```bash cURL
 curl -X POST https://developer.jamesstudio.uk/function/submit_form \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_KEY_HERE" \
+  -H "Authorization: Bearer js_YOUR_KEY" \
   -d '{
-    "form": "contact",
-    "name": "Tom Harris",
-    "email": "tom@example.com",
-    "message": "Hi, I would like a quote for a new website."
+    "form_id": "contact",
+    "data": {
+      "name": "Tom Harris",
+      "email": "tom@example.com",
+      "message": "Hi, I would like a quote for a new website."
+    }
   }'
 ```
 
@@ -60,13 +54,15 @@ const response = await fetch('https://developer.jamesstudio.uk/function/submit_f
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_KEY_HERE',
+    'Authorization': 'Bearer js_YOUR_KEY',
   },
   body: JSON.stringify({
-    form: 'contact',
-    name: 'Tom Harris',
-    email: 'tom@example.com',
-    message: 'Hi, I would like a quote for a new website.',
+    form_id: 'contact',
+    data: {
+      name: 'Tom Harris',
+      email: 'tom@example.com',
+      message: 'Hi, I would like a quote for a new website.',
+    },
   }),
 });
 
@@ -82,13 +78,13 @@ const result = await response.json();
 }
 ```
 
-If a required field is missing or invalid, the response has `error_code` `400`:
+If `form_id` or `data` is missing or invalid, the response has `error_code` `400`:
 
 ```json Error response
 {
-  "message": "The email field is required.",
+  "message": "The data field is required.",
   "error_code": 400,
   "function": "submit_form",
-  "details": "Missing required parameter: email"
+  "details": "Missing required parameter: data"
 }
 ```

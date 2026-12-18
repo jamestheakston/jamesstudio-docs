@@ -23,7 +23,8 @@
             "pages": [
               "introduction",
               "quickstart",
-              "authentication"
+              "authentication",
+              "usage_limits"
             ]
           },
           {
