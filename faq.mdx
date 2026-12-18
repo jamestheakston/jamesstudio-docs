@@ -49,6 +49,30 @@ description: "Answers to common questions about the James Studio API."
   <Accordion title="How do I tell if a request failed?">
     Failed requests always include an `error_code` field in the JSON response, along with a `message` explaining the problem, the `function` that failed and `details` such as a stack trace. See [Errors](/types_of_request#errors) for every error code.
   </Accordion>
+
+  <Accordion title="How many requests can I make?">
+    10,000 requests per calendar month, across all your API keys and every endpoint. Usage resets on the 1st of each month. See [Usage limits](/usage_limits).
+  </Accordion>
+
+  <Accordion title="What happens if I go over 10,000 requests?">
+    By default, you get 5,000 extra overflow requests, so you can make up to 15,000 in a month. To stop at exactly 10,000 instead, turn on **Auto-block at 10,000** in your developer dashboard. See [Overflow usage](/usage_limits#overflow-usage).
+  </Accordion>
+
+  <Accordion title="Does creating more API keys give me more requests?">
+    No. Usage from all your keys counts towards the same monthly limit.
+  </Accordion>
+
+  <Accordion title="What if my requests are used up by an attack?">
+    Each user gets 3 renewals of their usage limit to help recover from DDoS attacks or other abuse. See [Limit renewals](/usage_limits#limit-renewals).
+  </Accordion>
+
+  <Accordion title="What do the security alerts in my dashboard mean?">
+    **Urgent Attention Required** means an unknown request was made to your API key, which could be unauthorised access. Click **View External Connections** to check where requests came from.
+
+    **High Request Volume Detected** means there's been an unusually high number of requests to your key, which could be a DDoS attack or abuse. Click **Block All Requests** to stop them.
+
+    See [Security alerts](/usage_limits#security-alerts).
+  </Accordion>
 </AccordionGroup>
 
 ## AI
