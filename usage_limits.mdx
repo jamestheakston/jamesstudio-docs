@@ -9,7 +9,7 @@ Each user can make **10,000 requests per calendar month**. The limit applies to 
 
 - **Per user:** usage is tracked for each API key, and the usage of all your keys adds up towards your monthly limit.
 - **Every endpoint counts:** the limit is enforced on the server across all API endpoints, including `hello_world`. Testing your key uses up requests too.
-- **Monthly reset:** usage resets on the 1st of each month.
+- **Monthly reset:** usage resets automatically on the 1st of each month.
 
 ## Overflow usage
 
@@ -38,10 +38,6 @@ Once you've used all your requests for the month, every API request returns `err
 <Check>
   Creating extra API keys doesn't raise your limit, because usage from all your keys counts towards the same monthly total.
 </Check>
-
-## Limit renewals
-
-Each user gets **3 renewals** of their usage limit. Renewals exist to help you recover if your requests are used up by a DDoS attack or other abuse.
 
 ## Security alerts
 
