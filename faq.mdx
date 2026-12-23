@@ -31,7 +31,7 @@ description: "Answers to common questions about the James Studio API."
   </Accordion>
 
   <Accordion title="Why am I getting error 429?">
-    You've reached your monthly limit: 10,000 requests, or 15,000 with overflow usage if **Auto-block at 10,000** is off. Usage resets on the 1st of each month. See [Usage limits](/usage_limits).
+    You've reached your plan's monthly limit, including any layover requests. Usage resets on the 1st of each month, or you can upgrade your plan. See [Usage limits](/usage_limits).
   </Accordion>
 </AccordionGroup>
 
@@ -51,15 +51,19 @@ description: "Answers to common questions about the James Studio API."
   </Accordion>
 
   <Accordion title="How many requests can I make?">
-    10,000 requests per calendar month, across all your API keys and every endpoint, including `hello_world`. Usage resets on the 1st of each month. See [Usage limits](/usage_limits).
+    It depends on your plan: 10,000 a month on Free, 25,000 on Hobbyist, and 50,000 on Pro and Pro Lifetime. The limit covers all your API keys and every endpoint, including `hello_world`. Usage resets on the 1st of each month. See [Plans](/usage_limits#plans).
   </Accordion>
 
-  <Accordion title="What happens if I go over 10,000 requests?">
-    By default, you get 5,000 extra overflow requests, so you can make up to 15,000 in a month. To stop at exactly 10,000 instead, turn on **Auto-block at 10,000** in your developer dashboard. See [Overflow usage](/usage_limits#overflow-usage).
+  <Accordion title="What happens if I go over my monthly limit?">
+    By default, you can keep going up to your plan's layover allowance: 5,000 extra on Free, Pro and Pro Lifetime, or 1,000 extra on Hobbyist. To stop at your plan's limit instead, turn on **Auto-block** in your developer dashboard. See [Layover usage](/usage_limits#layover-usage).
   </Accordion>
 
   <Accordion title="Does creating more API keys give me more requests?">
-    No. Usage from all your keys counts towards the same monthly limit.
+    No. Usage from all your keys counts towards the same monthly limit. To get more requests, upgrade your plan.
+  </Accordion>
+
+  <Accordion title="How do I change my plan?">
+    Open **Available Plans** in your developer dashboard and choose the plan you want. Pro Lifetime is a one-time payment of £49.99 with the same limits as Pro. See [Plans](/usage_limits#plans).
   </Accordion>
 
   <Accordion title="What do the security alerts in my dashboard mean?">
