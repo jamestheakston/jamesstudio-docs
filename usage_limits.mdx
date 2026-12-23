@@ -13,8 +13,11 @@ Every account has a monthly request limit that depends on its plan. The limit ap
 | **Hobbyist** | £2.99/month | 25,000 | 1,000 |
 | **Pro** | £0.99/month (sale price) | 50,000 | 5,000 |
 | **Pro Lifetime (one-time)** | £49.99 one-time | 50,000 | 5,000 |
+| **Enterprise** | £115.99/year | 100,000 per day | None |
 
 Pro Lifetime has the same limits as Pro, but you pay once and keep it forever.
+
+Enterprise gives you 100,000 requests per day instead of a monthly limit, plus priority support. If you need more, contact [hello@jamesstudio.uk](mailto:hello@jamesstudio.uk).
 
 <Note>
   The Pro plan is currently on sale at £0.99/month. After May 2027, the price rises to £3.99/month for new customers. If you subscribe to Pro before then, you keep the £0.99/month price.
@@ -29,7 +32,10 @@ To choose or change a plan, open the **Billing** tab in your developer dashboard
     alt="Billing screen with no plan selected"
     style={{ width:"86%" }}
   />
-- **If you're already on a plan:** click **View other plans** to see the available plans.
+- **If you're already on a plan:** your current plan is shown, with these options:
+  - **Manage payment methods & billing** opens the billing portal, where you can update your card and view payments.
+  - **Browse other plans** shows the plans you can switch to.
+  - **Downgrade to Free** cancels your paid plan.
 
 <img
   title="Billing Browse"
@@ -37,7 +43,22 @@ To choose or change a plan, open the **Billing** tab in your developer dashboard
   alt="Billing Browse"
 />
 
-Then choose **Switch to Free**, **Upgrade to Hobbyist**, **Upgrade to Pro** or **Upgrade to Lifetime**.
+Then choose **Switch to Free**, **Upgrade to Hobbyist**, **Upgrade to Pro**, **Upgrade to Lifetime** or **Upgrade to Enterprise**.
+
+When you upgrade, you review the plan, accept the terms, confirm, and then pay through Stripe Checkout.
+
+### Billing terms
+
+- You're charged straight away, then every month on the same date. Enterprise is charged every year.
+- You can cancel at any time. Your plan's benefits end immediately when you cancel.
+- There are no refunds for partial months, or partial years on Enterprise.
+- Pro Lifetime purchases can't be refunded.
+- Your payment details are stored by Stripe, not James Studio.
+- You get an email receipt for every payment.
+
+<Warning>
+  Downgrading removes your plan's features straight away. If you downgrade from Pro Lifetime, you can't undo it.
+</Warning>
 
 ## How the limit works
 
@@ -55,7 +76,28 @@ By default, you can keep making requests after you reach your plan's monthly lim
 | Hobbyist | 25,000 | 26,000 |
 | Pro and Pro Lifetime | 50,000 | 55,000 |
 
-To stop at your plan's limit instead, turn on **Auto-block** in your developer dashboard, for example **Auto-block at 10,000** on the Free plan. This blocks API requests at the limit instead of allowing layover usage.
+To stop at your plan's limit instead, turn on **Auto-block** in **Account > Usage Limits**. The setting shows your plan's limit: **Auto-block at 10,000** on Free, **Auto-block at 25,000** on Hobbyist and **Auto-block at 50,000** on Pro. This blocks API requests at the limit instead of allowing layover usage. Enterprise doesn't have Auto-block.
+
+## Track your usage
+
+The **Usage** tab on **Dashboard > API Keys** shows:
+
+- How many requests you've used this month out of your plan's limit.
+- A **Layover Usage** bar once you've passed your limit.
+- The date your usage resets.
+- A forecast of when you'll reach your limit at your current rate.
+
+The dashboard also shows a banner when you reach 80% of your limit (**Usage Warning**) and 100% (**Usage Limit Reached**). With Auto-block on, the 100% banner tells you requests will be blocked. Otherwise, it tells you that you can keep going with layover usage.
+
+For a monthly summary, open **Usage Report**. A PDF report is created for every month since you joined. Click **Generate report** to create one for the month so far. You can view, print or download each report.
+
+## Rate limit
+
+As well as the monthly limit, you can cap how many requests your account makes per minute, across all your keys. Set it in **Account > Usage Limits > Rate limit**.
+
+- The default is 120 requests per minute.
+- You can set any value from 1 to 1,000.
+- Turn the rate limit off to allow any number of requests per minute.
 
 ## When you reach the limit
 
@@ -78,23 +120,19 @@ Once you've used all your requests for the month, every API request returns `err
 
 The developer dashboard warns you when it detects suspicious activity on your API keys.
 
-<Danger>
-  **Urgent Attention Required**
+<Danger title="Unknown Origin Detected">
+  An API request was made from an unknown origin. Check your Logs for details.
 
-  An unknown request was made to your API key. This could be unauthorized access.
-
-  Click **View External Connections** to see where requests are coming from.
+  Click **View Logs** to see the request, or **Ignore forever** to stop alerts for that origin.
 </Danger>
 
-<Warning>
-  **High Request Volume Detected**
+<Warning title="High Request Volume Detected">
+  Shown when you reach 80% of your plan's monthly limit. This could indicate a DDoS attack or abuse.
 
-  There's been an unusually high number of requests to your API key. This could indicate a DDoS attack or abuse.
-
-  Click **Block All Requests** to stop all requests to the key.
+  Click **Block All Requests** to deactivate all your keys. You can reactivate them later. Click **Dismiss** to hide the alert.
 </Warning>
 
-If you see either alert, check the key's activity, and deactivate or delete the key if you don't recognise the requests. See [Manage your keys](/authentication#manage-your-keys).
+If you see either alert, check the requests in [Logs](/dashboard#logs), and deactivate or delete the key if you don't recognise them. See [Manage your keys](/authentication#manage-your-keys).
 
 ## Stay within the limit
 

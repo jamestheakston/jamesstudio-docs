@@ -1,0 +1,102 @@
+---
+title: "Developer dashboard"
+sidebarTitle: "Dashboard"
+description: "Test requests, view analytics and logs, and manage notifications in the James Studio developer dashboard."
+---
+
+The developer dashboard is where you manage your keys, plan and usage. Its sidebar has four sections:
+
+| Section | Pages |
+| --- | --- |
+| **Overview** | API Keys, Test, Analytics, Logs |
+| **Notifications** | Notifications, What's new |
+| **Advanced** | Account, Billing, Usage Report, Older Versions |
+| **More** | Documentation |
+
+For keys, see [Authentication](/authentication). For plans, billing and usage, see [Usage limits](/usage_limits).
+
+## Test
+
+Send requests to the API without writing any code.
+
+<Steps>
+  <Step title="Choose a key and function" titleSize="h3">
+    Pick one of your API keys and the function you want to call.
+  </Step>
+  <Step title="Edit the request body" titleSize="h3">
+    Each function starts with an example JSON body, for example `{"id": "1"}` for `get_review` and `get_project`.
+  </Step>
+  <Step title="Send the request" titleSize="h3">
+    The response is shown with its status, response time and size.
+  </Step>
+</Steps>
+
+The Test page also gives you code snippets for the request in cURL, JavaScript and Python. Click **Reveal key** to include your real key in the snippet. Your recent test requests are saved in the request history.
+
+<Note>
+  Test requests are real API calls, so they count towards your [monthly limit](/usage_limits).
+</Note>
+
+## Analytics
+
+See how your keys are being used over the **Last 7 days**, **Last 30 days** or **This month**:
+
+- Total requests, average response time, error rate and success rate.
+- Usage over time.
+- Most used endpoints.
+- Peak usage times.
+- Error breakdown.
+- Usage per key.
+
+Click **Export CSV** to download the data.
+
+## Logs
+
+Logs list every request made with your keys. You can:
+
+- Filter by status (**All**, **Success** or **Error**), endpoint, key and origin.
+- Search the logs.
+- Sort by time, endpoint, API key, status, status code, response time or origin.
+- Export the logs as a CSV file.
+
+Logs show 25 requests per page. Click a request to see its details, including the endpoint, key, status code, error message, response time, origin, IP address, operating system and user agent.
+
+The origin shows **Terminal** for requests from tools such as cURL, and **Direct** for requests with no origin.
+
+<Check>
+  Logs replace **External Connections**, which has been phased out. The External Connections button will be removed on 5 January 2027.
+</Check>
+
+## Notifications
+
+The Notifications page lists alerts about your account:
+
+| Notification | When it appears |
+| --- | --- |
+| **Plan Upgraded** / **Plan Downgraded** | Your plan changes. |
+| **Usage Alert** | You reach 80% or 100% of your monthly limit. |
+| **Unknown Origin Detected** | A request is made from an unknown origin. Click **View Logs** or **Ignore forever**. |
+| **High Request Volume Detected** | You reach 80% of your monthly limit. Click **Block All Requests** or **Dismiss**. |
+
+See [Security alerts](/usage_limits#security-alerts). To get emails when your plan changes, turn on **Email Notifications** in **Account**.
+
+**What's new** shows the changelog for the developer dashboard.
+
+## Account
+
+The Account page shows your email, the date your account was created and your plan. Your login is shared across James Studio services.
+
+From Account you can also:
+
+- Link or unlink your GitHub account.
+- Set **Auto-block** and the **Rate limit**. See [Usage limits](/usage_limits#rate-limit).
+- Turn email notifications on or off.
+- Sign out.
+
+## Older Versions
+
+Older Versions lists previous versions of the developer dashboard.
+
+<Warning>
+  Older versions could put your API key and your users' accounts at risk. Only use them if you need to.
+</Warning>

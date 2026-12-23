@@ -51,7 +51,7 @@ description: "Answers to common questions about the James Studio API."
   </Accordion>
 
   <Accordion title="How many requests can I make?">
-    It depends on your plan: 10,000 a month on Free, 25,000 on Hobbyist, and 50,000 on Pro and Pro Lifetime. The limit covers all your API keys and every endpoint, including `hello_world`. Usage resets on the 1st of each month. See [Plans](/usage_limits#plans).
+    It depends on your plan: 10,000 a month on Free, 25,000 on Hobbyist, and 50,000 on Pro and Pro Lifetime. Enterprise gives you 100,000 a day. The limit covers all your API keys and every endpoint, including `hello_world`. Usage resets on the 1st of each month. See [Plans](/usage_limits#plans).
   </Accordion>
 
   <Accordion title="What happens if I go over my monthly limit?">
@@ -63,13 +63,25 @@ description: "Answers to common questions about the James Studio API."
   </Accordion>
 
   <Accordion title="How do I change my plan?">
-    Open the **Billing** tab in your developer dashboard. If you're already on a plan, click **View other plans** first. Then choose the plan you want. Pro Lifetime is a one-time payment of £49.99 with the same limits as Pro. See [Plans](/usage_limits#plans).
+    Open the **Billing** tab in your developer dashboard. If you're already on a plan, click **Browse other plans** first. Then choose the plan you want. Pro Lifetime is a one-time payment of £49.99 with the same limits as Pro. See [Plans](/usage_limits#plans).
+  </Accordion>
+
+  <Accordion title="Can I get a refund?">
+    No. There are no refunds for partial months (or partial years on Enterprise), and Pro Lifetime purchases can't be refunded. You can cancel at any time, but your plan's benefits end straight away. See [Billing terms](/usage_limits#billing-terms).
+  </Accordion>
+
+  <Accordion title="Can I limit requests per minute?">
+    Yes. Set a **Rate limit** in **Account > Usage Limits**. The default is 120 requests per minute across all your keys. See [Rate limit](/usage_limits#rate-limit).
+  </Accordion>
+
+  <Accordion title="What does my key's safety rating mean?">
+    It rates how well a key is protected, from 1 (Unsafe) to 5 (Very safe). Limit the functions it can call, restrict its domains and add allowed IPs to raise it. See [Safety rating](/authentication#safety-rating).
   </Accordion>
 
   <Accordion title="What do the security alerts in my dashboard mean?">
-    **Urgent Attention Required** means an unknown request was made to your API key, which could be unauthorised access. Click **View External Connections** to check where requests came from.
+    **Unknown Origin Detected** means a request was made from an origin you haven't seen before. Click **View Logs** to check it, or **Ignore forever** to stop alerts for that origin.
 
-    **High Request Volume Detected** means there's been an unusually high number of requests to your key, which could be a DDoS attack or abuse. Click **Block All Requests** to stop them.
+    **High Request Volume Detected** appears when you reach 80% of your monthly limit, which could be a DDoS attack or abuse. Click **Block All Requests** to deactivate all your keys.
 
     See [Security alerts](/usage_limits#security-alerts).
   </Accordion>

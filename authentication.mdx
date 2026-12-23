@@ -24,7 +24,7 @@ Every request to the James Studio API must include an API key. All endpoints req
 
 ## Send your API key
 
-Pass your key in the `Authorization` header as a Bearer token. API keys start with `js_`:
+Pass your key in the `Authorization` header as a Bearer token. API keys start with `js_`, followed by 32 characters:
 
 ```text
 Authorization: Bearer js_YOUR_KEY
@@ -58,10 +58,30 @@ From **Dashboard > API Keys** in the developer dashboard you can:
 
 - **Generate** new keys.
 - **View** and **copy** existing keys.
+- **Rename** a key. Names can be 1 to 40 characters.
+- Set the **key type** to **Development** or **Production**, so you can tell your test keys from your live ones.
 - **Deactivate** a key to temporarily block access without deleting it. Reactivate it later to restore access.
 - **Delete** a key permanently.
 
+Keys are split across the **Active** and **Deactivated** tabs. The **Getting Started** tab has a checklist for new accounts: create a key, send a test request and restrict a key. The **Usage** tab shows your usage for the month. See [Usage limits](/usage_limits).
+
 Usage is tracked for each key, and the usage of all your keys counts towards your account's [monthly limit](/usage_limits).
+
+### Key badges
+
+Each key shows badges to help you keep track of it:
+
+| Badge | Meaning |
+| --- | --- |
+| **Last used** | When the key last made a request. |
+| **Unused for 30+ days** | The key hasn't made a request in over 30 days. Consider deactivating or deleting it. |
+| **Consider rotating** | The key is more than 90 days old. |
+| Age | How many days ago the key was created. |
+| Safety rating | How well the key is protected. See [Safety rating](#safety-rating). |
+
+### Rotate a key
+
+For keys older than 90 days, click **Create replacement key**. This creates a new key with the same settings as the old one. The old key stays active, so you can switch your apps to the new key and then deactivate or delete the old one.
 
 ## Key restrictions
 
@@ -70,9 +90,37 @@ Each key has one of two access levels:
 | Access level | Where the key works |
 | --- | --- |
 | **Unrestricted** | Requests from any origin. |
-| **Restricted** | Only requests from the domains or origins you specify. |
+| **Restricted** | Only requests from the domains you allow. Enter one domain per line. |
 
 Use a restricted key when you call the API from a browser, so that the key only works on your own sites.
+
+You can also limit a key further:
+
+- **Allowed functions:** choose which functions the key can call. By default, a key can call **All functions**.
+- **Allowed IPs:** list the IP addresses the key can be used from. You can enter IPv4 addresses, IPv6 addresses and CIDR ranges.
+
+<Note>
+  IP rules only apply once they're enforced by the API backend.
+</Note>
+
+## Safety rating
+
+Every key has a safety rating from 1 to 5, based on how well it's protected:
+
+| Rating | Label |
+| --- | --- |
+| 5 | Very safe |
+| 4 | Safe |
+| 3 | Moderate |
+| 2 | Risky |
+| 1 | Unsafe |
+
+To improve a key's rating:
+
+- Limit the functions it can call. A key that can call every function is rated 3 at most.
+- Restrict it to your own domains.
+- Add an IP allowlist.
+- Replace it once it's more than 6 months old. Older keys lose points.
 
 ## Authentication errors
 
